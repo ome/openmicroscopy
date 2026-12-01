@@ -91,8 +91,8 @@
     <chain name="omero-resolver" returnFirst="true">
         <resolver ref="main"/>
         <resolver ref="repo"/>
-        <resolver ref="user-maven"/>
         <resolver ref="maven"/>
+        <resolver ref="user-maven"/>
         <resolver ref="ome-artifactory"/>
         <resolver ref="gs-artifactory"/>
     </chain>
@@ -105,15 +105,15 @@
 
     <!-- Resolver for Unidata dependencies-->
     <chain name="unidata-resolver" returnFirst="true">
-        <resolver ref="user-maven"/>
         <resolver ref="unidata.releases"/>
+        <resolver ref="user-maven"/>
     </chain>
 
     <!-- Spring resolver which has as its first resolver the location
     where all our jars will be published -->
     <chain name="maven-resolver" returnFirst="true">
-        <resolver ref="user-maven"/>
         <resolver ref="maven"/>
+        <resolver ref="user-maven"/>
     </chain>
 
    <!-- Resolver for all the test jars which should not be shipped -->
