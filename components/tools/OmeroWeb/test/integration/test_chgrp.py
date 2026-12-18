@@ -154,6 +154,7 @@ class TestChgrp(IWebTest):
             'Tags': [{'id': tag.id.val,
                       'name': 'ChgrpTag'}],
             'Comments': [],
+            'KeyValuePairs': [],
             'Others': 0
         }
         assert rsp['includedObjects'] == {'Projects': [projectId]}
