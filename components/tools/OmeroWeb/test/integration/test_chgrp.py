@@ -154,6 +154,7 @@ class TestChgrp(IWebTest):
             'Tags': [{'id': tag.id.val,
                       'name': 'ChgrpTag'}],
             'Comments': [],
+            'KeyValuePairs': [],
             'Others': 0
         }
         assert rsp['includedObjects'] == {'Projects': [projectId]}
@@ -175,6 +176,7 @@ class TestChgrp(IWebTest):
                                           'Datasets': [dataset.id.val],
                                           'Images': [image.id.val]}
         assert rsp['unlinkedAnnotations'] == {'Files': [], 'Tags': [],
+                                              'KeyValuePairs': [],
                                               'Comments': [], 'Others': 0}
         assert rsp['unlinkedChildren'] == {}
         assert rsp['unlinkedParents'] == {}
@@ -190,6 +192,7 @@ class TestChgrp(IWebTest):
         assert rsp['includedObjects'] == {'Datasets': [dataset.id.val],
                                           'Images': [image.id.val]}
         assert rsp['unlinkedAnnotations'] == {'Files': [], 'Tags': [],
+                                              'KeyValuePairs': [],
                                               'Comments': [], 'Others': 0}
         assert rsp['unlinkedChildren'] == {}
         assert rsp['unlinkedParents'] == {'Projects': projs}
