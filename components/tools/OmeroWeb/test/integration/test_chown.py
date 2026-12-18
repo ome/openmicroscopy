@@ -130,6 +130,7 @@ class TestChown(IWebTest):
             'Files': [],
             'Tags': [],
             'Comments': [],
+            'KeyValuePairs': [],
             'Others': 0
         }
         assert rsp['includedObjects'] == {'Projects': [projectId]}
