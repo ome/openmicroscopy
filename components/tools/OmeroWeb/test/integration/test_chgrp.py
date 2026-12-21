@@ -21,8 +21,9 @@
 Tests chgrp functionality of views.py
 """
 
-from omero.model import ProjectI, DatasetI, TagAnnotationI
-from omero.rtypes import rstring
+from omero.model import ProjectI, DatasetI, TagAnnotationI, \
+    RoiI, ImageI, PointI
+from omero.rtypes import rstring, rdouble
 from omero.gateway import BlitzGateway
 
 import pytest
@@ -41,6 +42,8 @@ class TestChgrp(IWebTest):
     """
     Tests chgrp
     """
+
+    DEFAULT_PERMS = READANNOTATE
 
     @classmethod
     def setup_class(cls):
@@ -143,6 +146,16 @@ class TestChgrp(IWebTest):
         image, = dataset.linkedImageList()
         tag, = pdit[0].linkedAnnotationList()
 
+        # Add an ROI to the image, owned by a new user in the current group
+        new_user_client = self.new_client(group=self.group)
+        point = PointI()
+        point.x = rdouble(1)
+        point.y = rdouble(1)
+        roi = RoiI()
+        roi.addShape(point)
+        roi.image = ImageI(image.id.val, False)
+        roi = new_user_client.sf.getUpdateService().saveAndReturnObject(roi)
+
         # If we try to move single Project, Dataset, Tag remain
         data = {
             "group_id": self.group2.id.val,
@@ -154,6 +167,7 @@ class TestChgrp(IWebTest):
             'Tags': [{'id': tag.id.val,
                       'name': 'ChgrpTag'}],
             'Comments': [],
+            'KeyValuePairs': [],
             'Others': 0
         }
         assert rsp['includedObjects'] == {'Projects': [projectId]}
@@ -175,9 +189,11 @@ class TestChgrp(IWebTest):
                                           'Datasets': [dataset.id.val],
                                           'Images': [image.id.val]}
         assert rsp['unlinkedAnnotations'] == {'Files': [], 'Tags': [],
+                                              'KeyValuePairs': [],
                                               'Comments': [], 'Others': 0}
         assert rsp['unlinkedChildren'] == {}
         assert rsp['unlinkedParents'] == {}
+        assert rsp['deletedROIs'] == [roi.id.val]
 
         # Move just the Dataset - Both Projects remain
         data = {
@@ -190,6 +206,7 @@ class TestChgrp(IWebTest):
         assert rsp['includedObjects'] == {'Datasets': [dataset.id.val],
                                           'Images': [image.id.val]}
         assert rsp['unlinkedAnnotations'] == {'Files': [], 'Tags': [],
+                                              'KeyValuePairs': [],
                                               'Comments': [], 'Others': 0}
         assert rsp['unlinkedChildren'] == {}
         assert rsp['unlinkedParents'] == {'Projects': projs}
